@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SQL Lab Hub | Course Enrollment · Attendance · Profile Manager</title>
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .photo-upload-box {
+            border: 2px dashed #94a3b8;
+            border-radius: 16px;
+            padding: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .photo-upload-box:hover {
+            border-color: #6366f1;
+            background: #eef2ff;
+        }
+
+        .photo-upload-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .photo-upload-box .preview-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #6366f1;
+            margin-bottom: .5rem;
+        }
+
+        .photo-upload-box .upload-icon {
+            font-size: 2.5rem;
+            color: #94a3b8;
+        }
+
+        .photo-upload-box .upload-label {
+            font-size: .85rem;
+            color: #64748b;
+            margin-top: .3rem;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: #fff;
+            border-radius: 24px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, .3);
+        }
+
+        .dashboard-card .dash-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, .6);
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, .2);
+        }
+
+        .dashboard-card .dash-avatar-placeholder {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: rgba(255, 255, 255, .7);
+            flex-shrink: 0;
+            border: 4px solid rgba(255, 255, 255, .4);
+        }
+
+        .dashboard-card .dash-info h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .dashboard-card .dash-info p {
+            margin: 0;
+            opacity: .85;
+            font-size: .9rem;
+        }
+
+        .dashboard-card .dash-info .dash-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, .25);
+            border-radius: 999px;
+            padding: .15rem .75rem;
+            font-size: .78rem;
+            margin-top: .4rem;
+        }
+
+        .search-profile-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .search-profile-row input {
+            flex: 1;
+            min-width: 160px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- ===== Bootstrap Navbar ===== -->
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-database"></i> Lab 10 Databases & SQL
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <i class="fas fa-list"></i> Exercises
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" href="#" onclick="showTab('tab1'); return false;">
+                                        <i class="fas fa-users me-2"></i> Course Enrollment Tracker
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" onclick="showTab('tab2'); return false;">
+                                        <i class="fas fa-calendar-check me-2"></i> Attendance Recording System
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" onclick="showTab('tab3'); return false;">
+                                        <i class="fas fa-id-card me-2"></i> Profile Management
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- EXERCISE 1: COURSE ENROLLMENT TRACKER -->
+        <div id="tab1" class="tab-pane active-pane">
+            <div class="card">
+                <div class="grid-2col">
+                    <div>
+                        <h3><i class="fas fa-user-plus"></i> Register Student to Course</h3>
+                        <div class="form-group">
+                            <label>Student name</label>
+                            <input type="text" id="enr_student_name" placeholder="Full name" list="studentList1">
+                            <datalist id="studentList1"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>Course code</label>
+                            <select id="enr_course_code">
+                                <option value="BS ECE">BS ECE - Electronics Engineering</option>
+                                <option value="BS EE">BS EE - Electrical Engineering</option>
+                                <option value="BS COE">BS COE - Computer Engineering</option>
+                                <option value="BS CE">BS CE - Civil Engineering</option>
+                                <option value="BS ME">BS ME - Mechanical Engineering</option>
+                                <option value="BS IT">BS IT - Information Technology</option>
+                            </select>
+                        </div>
+                        <button id="btnEnroll"><i class="fas fa-link"></i> Enroll Student</button>
+                        <div id="enrollmentMessage" class="message" style="margin-top:1rem;"></div>
+                    </div>
+                    <div>
+                        <h3><i class="fas fa-list-ul"></i> Query Tools</h3>
+                        <div class="form-group">
+                            <label>Courses of Student:</label>
+                            <input type="text" id="q_student_name" placeholder="Full name" list="studentList2">
+                            <datalist id="studentList2"></datalist>
+                            <button id="btnShowCourses" style="margin-top:8px; width:100%;">
+                                <i class="fas fa-graduation-cap"></i> Show enrolled courses
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label>Students in Course:</label>
+                            <select id="q_course_code">
+                                <option value="BS ECE">BS ECE</option>
+                                <option value="BS EE">BS EE</option>
+                                <option value="BS COE">BS COE</option>
+                                <option value="BS CE">BS CE</option>
+                                <option value="BS ME">BS ME</option>
+                                <option value="BS IT">BS IT</option>
+                            </select>
+                            <button id="btnShowStudents" style="margin-top:8px; width:100%;">
+                                <i class="fas fa-users"></i> List enrolled students
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
+        </div>
+
+        <!-- EXERCISE 2: ATTENDANCE RECORDING SYSTEM -->
+        <div id="tab2" class="tab-pane">
+            <div class="card">
+                <div class="grid-2col">
+                    <div>
+                        <h3>Mark attendance</h3>
+                        <div class="form-group">
+                            <label>Student name</label>
+                            <input type="text" id="att_student" placeholder="Full name" list="attStudentList">
+                            <datalist id="attStudentList"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>Date (YYYY-MM-DD)</label>
+                            <input type="date" id="att_date" value="2025-04-15">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="att_status">
+                                <option>Present</option>
+                                <option>Absent</option>
+                            </select>
+                        </div>
+                        <button id="btnMarkAttendance"><i class="fas fa-pen-alt"></i> Record Attendance</button>
+                        <div id="attMessage" class="message"></div>
+                    </div>
+                    <div>
+                        <h3>Filter &amp; View</h3>
+                        <div class="form-group">
+                            <label>Attendance by student:</label>
+                            <input type="text" id="filter_student" placeholder="Student name" list="attStudentList2">
+                            <datalist id="attStudentList2"></datalist>
+                            <button id="btnFilterByStudent" style="margin-top:6px;">Show records</button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
+        </div>
+
+        <!-- EXERCISE 3: PROFILE MANAGEMENT -->
+        <div id="tab3" class="tab-pane">
+            <div class="card">
+                <div class="grid-2col">
+                    <div>
+                        <h3><i class="fas fa-user-edit"></i> Create / Update Profile</h3>
+
+                        <div class="form-group">
+                            <label>Username <small style="color:#94a3b8;">(unique key)</small></label>
+                            <input type="text" id="profile_username" placeholder="name.lastname" list="profileUserList">
+                            <datalist id="profileUserList"></datalist>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Display Name</label>
+                            <input type="text" id="display_name" placeholder="Full display name">
+                        </div>
+                        <div class="form-group">
+                            <label>Profile Photo</label>
+                            <div class="photo-upload-box" id="uploadBox">
+                                <input type="file" id="photoFileInput" accept=".jpg,.jpeg,.png,.gif,.webp">
+                                <div id="uploadBoxInner">
+                                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                                    <div class="upload-label">
+                                        Click to choose a photo<br>
+                                        <small>.jpg &middot; .jpeg &middot; .png &middot; .gif &middot; .webp &mdash;
+                                            max 5 MB</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <small id="photoFilename" style="color:#6366f1; margin-top:4px; display:block;"></small>
+                        </div>
+                        <button id="btnUpdateProfile">
+                            <i class="fas fa-save"></i> Save Profile
+                        </button>
+                        <div id="profileMessage" class="message"></div>
+                    </div>
+                    <div>
+                        <h3><i class="fas fa-search"></i> Search Profile Dashboard</h3>
+                        <div class="form-group">
+                            <label>Look up a profile by username</label>
+                            <div class="search-profile-row">
+                                <input type="text" id="search_username" placeholder="e.g., ruselle.laude"
+                                    list="profileUserList2">
+                                <datalist id="profileUserList2"></datalist>
+                                <button id="btnSearchProfile">
+                                    <i class="fas fa-id-card"></i> View
+                                </button>
+                            </div>
+                        </div>
+                        <div id="dashboardPreview" style="margin-top:1rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Profile Management Inline Script -->
+    <script>
+        const profileDB = {};
+        let pendingPhotoDataUrl = null;
+
+        function showMsg(elId, text, isError = false) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.textContent = text;
+            el.style.color = isError ? '#ef4444' : '#16a34a';
+            el.style.display = 'block';
+            clearTimeout(el._timer);
+            el._timer = setTimeout(() => { el.style.display = 'none'; }, 4000);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Photo upload
+        document.getElementById('photoFileInput').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if (!allowed.includes(file.type)) {
+                showMsg('profileMessage', '❌ Only .jpg, .jpeg, .png, .gif, .webp are allowed.', true);
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showMsg('profileMessage', '❌ File too large — max 5 MB.', true);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                pendingPhotoDataUrl = e.target.result;
+                document.getElementById('uploadBoxInner').innerHTML = `
+                    <img src="${pendingPhotoDataUrl}" class="preview-img" alt="Preview">
+                    <div class="upload-label" style="color:#6366f1;font-weight:600;">
+                        Photo selected — click to change
+                    </div>`;
+                document.getElementById('photoFilename').textContent = '📎 ' + file.name;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Save / Update Profile
+        document.getElementById('btnUpdateProfile').addEventListener('click', function () {
+            const username = document.getElementById('profile_username').value.trim().toLowerCase();
+            const displayName = document.getElementById('display_name').value.trim();
+
+            if (!username) { showMsg('profileMessage', '⚠️ Username is required.', true); return; }
+            if (!displayName) { showMsg('profileMessage', '⚠️ Display name is required.', true); return; }
+
+            const isNew = !profileDB[username];
+
+            profileDB[username] = {
+                username,
+                displayName,
+                photoDataUrl: pendingPhotoDataUrl ?? (profileDB[username]?.photoDataUrl ?? null)
+            };
+
+            showMsg('profileMessage',
+                isNew ? `✅ Profile created for "@${username}".`
+                    : `✅ Profile updated for "@${username}".`
+            );
+
+            // Reset upload box
+            pendingPhotoDataUrl = null;
+            document.getElementById('photoFileInput').value = '';
+            document.getElementById('photoFilename').textContent = '';
+            document.getElementById('uploadBoxInner').innerHTML = `
+                <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div class="upload-label">
+                    Click to choose a photo<br>
+                    <small>.jpg &middot; .jpeg &middot; .png &middot; .gif &middot; .webp &mdash; max 5 MB</small>
+                </div>`;
+
+            refreshAutocomplete();
+        });
+
+        // Search & Dashboard
+        document.getElementById('btnSearchProfile').addEventListener('click', showDashboard);
+        document.getElementById('search_username').addEventListener('keydown', e => {
+            if (e.key === 'Enter') showDashboard();
+        });
+
+        function showDashboard() {
+            const query = document.getElementById('search_username').value.trim().toLowerCase();
+            const preview = document.getElementById('dashboardPreview');
+
+            if (!query) {
+                preview.innerHTML = '<p style="color:#94a3b8;font-size:.9rem;">Enter a username above to view the dashboard.</p>';
+                return;
+            }
+
+            const p = profileDB[query];
+            if (!p) {
+                preview.innerHTML = `<p style="color:#ef4444;">
+                    ❌ No profile found for <strong>"${escapeHtml(query)}"</strong>.
+                    <br><small style="color:#94a3b8;">Create the profile first using the form on the left.</small>
+                </p>`;
+                return;
+            }
+
+            const avatarEl = p.photoDataUrl
+                ? `<img src="${p.photoDataUrl}" class="dash-avatar" alt="${escapeHtml(p.displayName)}">`
+                : `<div class="dash-avatar-placeholder"><i class="fas fa-user"></i></div>`;
+
+            preview.innerHTML = `
+                <div class="dashboard-card">
+                    ${avatarEl}
+                    <div class="dash-info">
+                        <h4>${escapeHtml(p.displayName)}</h4>
+                        <p>@${escapeHtml(p.username)}</p>
+                        <span class="dash-badge"><i class="fas fa-check-circle"></i> Active Profile</span>
+                    </div>
+                </div>`;
+        }
+
+        // Autocomplete
+        function refreshAutocomplete() {
+            const opts = Object.keys(profileDB).map(u => `<option value="${u}">`).join('');
+            const profileUserList = document.getElementById('profileUserList');
+            const profileUserList2 = document.getElementById('profileUserList2');
+            if (profileUserList) profileUserList.innerHTML = opts;
+            if (profileUserList2) profileUserList2.innerHTML = opts;
+        }
+
+        // Tab switching
+        window.showTab = function (tabId) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active-pane'));
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active-pane');
+        };
+
+        // Initial load - add some demo profiles
+        profileDB["ruselle.laude"] = {
+            username: "ruselle.laude",
+            displayName: "Ruselle Laude",
+            photoDataUrl: null
+        };
+        profileDB["sean.manzano"] = {
+            username: "sean.manzano",
+            displayName: "Sean Kaylee Manzano",
+            photoDataUrl: null
+        };
+
+        refreshAutocomplete();
+    </script>
+
+    <!-- Enrollment & Attendance Logic -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

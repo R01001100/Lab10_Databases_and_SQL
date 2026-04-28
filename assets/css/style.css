@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.5;
+    padding: 2rem 1.5rem;
+}
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #1e293b, #2d3a4e);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.3px;
+}
+.header p {
+    color: #334155;
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* Tabs (navbar) */
+.tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0.75rem;
+}
+.tab-btn {
+    background: transparent;
+    border: none;
+    padding: 0.75rem 1.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #475569;
+    background: #f8fafc;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.tab-btn i {
+    font-size: 1.1rem;
+}
+.tab-btn:hover {
+    background: #e6edf5;
+    color: #0f3b5c;
+}
+.tab-btn.active {
+    background: #1e3a5f;
+    color: white;
+    box-shadow: 0 8px 18px -6px rgba(30,58,95,0.3);
+}
+
+/* Tab content panels */
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+.tab-pane.active-pane {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* Card styling */
+.card {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    padding: 1.8rem;
+    margin-bottom: 2rem;
+    border: 1px solid #e9edf2;
+}
+.card h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-left: 5px solid #1e3a5f;
+    padding-left: 1rem;
+}
+.form-group {
+    margin-bottom: 1.2rem;
+}
+label {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #1e293b;
+}
+input, select, button {
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+input, select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 18px;
+    background: #fff;
+    transition: 0.2s;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+button {
+    background: #1e3a5f;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 40px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+button:hover {
+    background: #0f2b48;
+    transform: translateY(-1px);
+}
+.btn-outline {
+    background: transparent;
+    border: 1px solid #1e3a5f;
+    color: #1e3a5f;
+}
+.btn-outline:hover {
+    background: #eef3fc;
+    transform: none;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+}
+.data-table th, .data-table td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+}
+.data-table th {
+    background: #f8fafc;
+    font-weight: 600;
+}
+.message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+.success {
+    background: #e0f2e9;
+    color: #166534;
+    border-left: 4px solid #2e7d32;
+}
+.error {
+    background: #fee9e6;
+    color: #9b2c1d;
+    border-left: 4px solid #d32f2f;
+}
+.warning {
+    background: #fff3e0;
+    color: #b45309;
+}
+.grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+hr {
+    margin: 1.2rem 0;
+    border-color: #eef2f6;
+}
+.badge {
+    background: #eef2ff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+footer {
+    text-align: center;
+    font-size: 0.75rem;
+    margin-top: 2rem;
+    color: #5b6e8c;
+}
+
+@media (max-width: 700px) {
+    body { padding: 1rem; }
+    .grid-2col { grid-template-columns: 1fr; }
+}
